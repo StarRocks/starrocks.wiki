@@ -1,1 +1,5 @@
-Please see our docs page at [docs.starrocks.io](http://docs.starrocks.io)!
+If you like the project, please give it a Star on GitHub: https://github.com/StarRocks/starrocks
+
+* Documentation: https://docs.starrocks.io
+* Community: https://github.com/StarRocks/community
+* Twitter: https://twitter.com/StarRocksLabs
