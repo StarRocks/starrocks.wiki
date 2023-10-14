@@ -1,5 +1,4 @@
-* FAQ: Storage System
-
+* [FAQ:-Storage-System](FAQ:-Storage-System)
 
 
 If you like the project, please give it a Star on GitHub: https://github.com/StarRocks/starrocks
