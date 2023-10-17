@@ -38,3 +38,7 @@ Query OK, 0 rows affected (48.85 sec)
 ### When Starrocks is used in shared-data mode, are materialized views created on s3 or in local storage? If on S3, Is there anything that would lock data to specific nodes (e.g. colocation), or is data just loaded and cached on whatever nodes are free?
 
 on remote storage, local storage is just for cache and yes, they are. partition and bucketing model still applies in shared data, however not as strict as the shared nothing mode in some cases.
+
+### What to do when I have a tablet issue like 064 (HY000): capture_consistent_versions error: version not found. tablet_id: 61744, version: 737 tablet_max_version:680 backend:10.100.0.157
+
+The version `680` of tablet 61744 may be compacted. `grep "61744.*680" be/log/be.INFO` in the 10.100.0.157. It can give us a txnid. Then go back to FE. grep txnid fe/log/fe.log on the leader log. It can show some hints.
