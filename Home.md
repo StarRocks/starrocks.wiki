@@ -4,6 +4,7 @@
 * [FAQ: StarRocks SQL Best Practices](https://github.com/StarRocks/starrocks/wiki/FAQ:-StarRocks-SQL-Best-Practices)
 * [FAQ: StarRocks' Trino Dialect](https://github.com/StarRocks/starrocks/wiki/FAQ:-StarRocks'-Trino-Dialect)
 * [FAQ: Storage System](https://github.com/StarRocks/starrocks/wiki/FAQ:-Storage-System)
+* https://github.com/StarRocks/starrocks/wiki/FAQ:-Infrastructure-Deployment
 
 
 If you like the project, please give it a Star on GitHub: https://github.com/StarRocks/starrocks
