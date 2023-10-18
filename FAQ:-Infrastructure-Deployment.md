@@ -5,3 +5,7 @@ At least 2 FE with proxysql and 3 BE with replication of 3.     If you were to e
 ### Is it possible to assign specific roles for compute nodes? For example I want one compute node to be reserved for real time queries for the users
 
 Not at this time.  Feel free to create an github issue on this request. 
+
+## How do we do database monitoring in StarRocks
+
+We use Prometheus.  The instructions can be found at https://docs.starrocks.io/en-us/latest/administration/Monitor_and_Alert.  If you're using the operator, there are more specific instructions at https://github.com/StarRocks/starrocks-kubernetes-operator/blob/main/doc/integration/integration-prometheus-grafana.md and https://github.com/StarRocks/starrocks-kubernetes-operator/blob/main/doc/integration/integration-with-datadog.md. 
