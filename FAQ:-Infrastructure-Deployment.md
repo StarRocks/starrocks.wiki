@@ -6,6 +6,10 @@ At least 2 FE with proxysql and 3 BE with replication of 3.     If you were to e
 
 Not at this time.  Feel free to create an github issue on this request. 
 
-## How do we do database monitoring in StarRocks
+### How do we do database monitoring in StarRocks
 
 We use Prometheus.  The instructions can be found at https://docs.starrocks.io/en-us/latest/administration/Monitor_and_Alert.  If you're using the operator, there are more specific instructions at https://github.com/StarRocks/starrocks-kubernetes-operator/blob/main/doc/integration/integration-prometheus-grafana.md and https://github.com/StarRocks/starrocks-kubernetes-operator/blob/main/doc/integration/integration-with-datadog.md. 
+
+### If the table(s) are all using the default storage volume which is set to be s3 how would it not use CN ? We haven't enabled any BE nodes in this cluster as it was my understanding that you couldn't mix shared-none and shared-data in a cluster.
+
+BE node will be taken as cn in shared data mode. you can use be node for testing.
