@@ -13,3 +13,7 @@ We use Prometheus.  The instructions can be found at https://docs.starrocks.io/e
 ### If the table(s) are all using the default storage volume which is set to be s3 how would it not use CN ? We haven't enabled any BE nodes in this cluster as it was my understanding that you couldn't mix shared-none and shared-data in a cluster.
 
 BE node will be taken as cn in shared data mode. you can use be node for testing.
+
+### How do I know if my query is using CN or BE or both?
+
+Do a profile on the query (https://github.com/StarRocks/starrocks/discussions/29735) and it'll show you if it uses CN or BE or both.
