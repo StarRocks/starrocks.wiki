@@ -42,3 +42,10 @@ on remote storage, local storage is just for cache and yes, they are. partition 
 ### What to do when I have a tablet issue like 064 (HY000): capture_consistent_versions error: version not found. tablet_id: 61744, version: 737 tablet_max_version:680 backend:10.100.0.157
 
 The version `680` of tablet 61744 may be compacted. `grep "61744.*680" be/log/be.INFO` in the 10.100.0.157. It can give us a txnid. Then go back to FE. grep txnid fe/log/fe.log on the leader log. It can show some hints.
+
+### Are there any “soft” limits on Starrocks that users should be wary of? Would a cluster struggle to have tens of thousands of tables? Would a table struggle having tens of thousands of columns?
+
+Not really. It is designed to be scalable.
+In your post you refer to metadata processes like creating tables. Metadata processes are handled by the FE. Extreme amounts of metadata can increase pressure on FE, but this is not common and usually easy to overcome by increasing the size (memory and cpu) of the FE node.
+As a general rule of thumb we try to put the cluster pressure into the BE as much as possible since you can add a node to accommodate pressure.
+The best way to prepare for prod at scale is to test your data under prod-like pressure conditions to understand the limits of your cluster.
