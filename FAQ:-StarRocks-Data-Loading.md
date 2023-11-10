@@ -73,4 +73,8 @@ Note: Uses Stream Load underneath
 ## Can we load data into a single StarRocks table using multiple Kafka topics?
 Yes. You need to create multiple routine loads.
 
+### Hello ! We have a table that has been imported with messy data by someone unknown. The import method is http Stream Load. Now I need to find all the curl commands that have been executed recently to find out who and how the erroneous data was imported. Can I find the information I need in the StarRocks logs? If so, where can I find it and how?
+
+select from information_schema.loads in SR 3.1+
+
 <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=136e7f74-95e7-41c8-a884-f6a4aba4843f" />
