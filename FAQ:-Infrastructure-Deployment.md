@@ -17,3 +17,7 @@ BE node will be taken as cn in shared data mode. you can use be node for testing
 ### How do I know if my query is using CN or BE or both?
 
 Do a profile on the query (https://github.com/StarRocks/starrocks/discussions/29735) and it'll show you if it uses CN or BE or both.
+
+### I have enabled data loading in my cluster using INSERT OVERWRITE, fe pods are behind a AWS NLB. How to debug why the memory of only 1 fe pod is so high. All 3 fe pods are on a single EC2 only :face_with_monocle:
+
+the highest load FE must be the leader one. it takes care of write/update meta operations. FE nodes are running in single-writer-multiple-readers mode. Vertically scale it by setting -Xmx is set correctly.
