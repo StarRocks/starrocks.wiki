@@ -21,3 +21,9 @@ Do a profile on the query (https://github.com/StarRocks/starrocks/discussions/29
 ### I have enabled data loading in my cluster using INSERT OVERWRITE, fe pods are behind a AWS NLB. How to debug why the memory of only 1 fe pod is so high. All 3 fe pods are on a single EC2 only :face_with_monocle:
 
 the highest load FE must be the leader one. it takes care of write/update meta operations. FE nodes are running in single-writer-multiple-readers mode. Vertically scale it by setting -Xmx is set correctly.
+
+### I'm using a shared_data mode cluster on EKS and using an hpa on the CN.
+while i see the autoscaling working well, i noticed that when a new pod is created, the query that's running on the existing CNs (before the autoscaling started) is not distributed to the new CN
+is it something that can be changed? would it be possible that the added resources would be utilized?
+
+the existing running query can't be tuned while new CN nodes are added. new queries can be benefited from the new CN resources. However it will be related to your table design, how many buckets are chosen for the partition. 
